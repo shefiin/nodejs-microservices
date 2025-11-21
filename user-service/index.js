@@ -7,7 +7,13 @@ const port = 3001
 
 app.use(bodyParser.json())
 
-mongoose.connect('mongodb://localhost:27017/users')
+//changed the localhost to mongo since mongo and app is running in the container
+
+// mongoose.connect('mongodb://localhost:27017/users')
+//   .then(() => console.log("Connected to MongoDB"))
+//   .catch(err => console.log("MongoDB connection error:", err)); 
+
+mongoose.connect('mongodb://mongo:27017/users')
   .then(() => console.log("Connected to MongoDB"))
   .catch(err => console.log("MongoDB connection error:", err));
 
@@ -42,5 +48,5 @@ app.get('/', (req, res) => {
 })
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+  console.log(`User service listening on port ${port}`)
 })
